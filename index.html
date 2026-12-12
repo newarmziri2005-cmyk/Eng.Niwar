@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ckb" dir="rtl"><head><meta charset="utf-8"><title>Eng.Niwar</title>
+<meta name="claude:search" content="Eng.Niwar is a construction quantity estimator for engineers and builders in Kurdish (Badini), Arabic and English. It calculates blocks, mortar, concrete, steel, tiles, plaster, paint and gypsum board, adds prices, saves projects, shares a materials report and has a settings page for language, theme, currency and profile.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#eef1f5;--cd:#fff;--tx:#14213d;--mu:#5d6b82;--ac:#f2b705;--ak:#14213d;--bd:#d5dbe5;--ok:#1b7f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1626;--cd:#16233a;--tx:#e8edf6;--mu:#93a1ba;--ak:#f2b705;--bd:#2a3a58}:root:not([data-theme=light]) .top{color:#0d1626}}
+:root[data-theme=dark]{--bg:#0d1626;--cd:#16233a;--tx:#e8edf6;--mu:#93a1ba;--ak:#f2b705;--bd:#2a3a58}
+:root[data-theme=dark] .top{color:#0d1626}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ak);color:var(--bg);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:700;gap:10px}
+.top b{font:800 22px/1 Georgia,serif;letter-spacing:.5px;direction:ltr}.top b i{color:var(--ac);font-style:normal}
+.gear{background:none;border:0;font-size:22px;cursor:pointer;padding:4px 6px}
+main{max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h2{margin:8px 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--cd);border:2px solid var(--bd);border-radius:10px;padding:14px 10px;text-align:center;font:inherit;color:inherit;cursor:pointer;min-height:96px}
+.tile:hover,.tile:focus-visible{border-color:var(--ac)}.tile span{display:block;font-size:30px}
+.tile.w{grid-column:1/-1;background:var(--ak);color:var(--bg);border-color:var(--ak)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:12px;margin:10px 0}
+label{display:block;font-size:14px;color:var(--mu);margin:8px 0}
+input,select{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+button.pri,button.sec,.btn{display:block;width:100%;font-family:inherit;font-weight:700;font-size:16px;padding:12px;border-radius:8px;border:0;margin:8px 0;cursor:pointer;text-align:center;text-decoration:none}
+.pri{background:var(--ac);color:#14213d}.sec{background:var(--cd);color:var(--tx);border:1px solid var(--bd)!important}.dng{color:#c0392b}
+.bk{background:none;border:0;color:var(--mu);font:inherit;cursor:pointer;padding:4px 0}
+.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;font:inherit;padding:9px 4px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);cursor:pointer}.seg button.on{background:var(--ac);color:#14213d;border-color:var(--ac);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:start;vertical-align:middle}
+td input{padding:5px;width:84px;margin:0}.q{font-weight:700;white-space:nowrap}.info td{color:var(--mu)}
+.tot{font-size:20px;font-weight:800;text-align:center;padding:10px;background:var(--ak);color:var(--bg);border-radius:8px}
+.x{background:none;border:0;color:#c0392b;font-size:18px;cursor:pointer}
+#sp{position:fixed;inset:0;z-index:99;background:#0d1626;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s;cursor:pointer}
+#sp b{font:800 54px Georgia,serif;direction:ltr}#sp b i{color:#f2b705;font-style:normal}#sp p{color:#93a1ba;margin:6px 0 0}
+#sp div{width:120px;height:6px;background:#f2b705;margin-top:18px;animation:g 1.4s ease-out}@keyframes g{from{width:0}}
+.ph{display:none}.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;background:var(--ok);color:#fff;padding:8px 18px;border-radius:20px;z-index:20}
+@media print{.top,.nop{display:none!important}.ph{display:block}body{background:#fff;color:#000}.card{border:0}.tot{background:none;color:#000;border:2px solid #000}input{border:0;background:none;color:#000}:root{--bd:#999;--cd:#fff;--tx:#000}}
+</style></head><body>
+<div id="sp"><b>Eng.<i>Niwar</i></b><p></p><div></div></div>
+<div class="top"><b>Eng.<i>Niwar</i></b><span id="pn" style="font-size:13px;font-weight:400;flex:1;text-align:center"></span><button class="gear" id="gr" onclick="settings()" aria-label="Settings">⚙️</button></div>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const gt=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+let rep=gt('rep',[]),pr=gt('pr',{}),pname=gt('pname',''),cur=gt('cur','IQD'),lang=gt('lang','ku'),view='home',arg=null,armed='';
+const cfg=Object.assign({name:'',phone:'',bw:5,gw:10,theme:'auto'},gt('cfg',{})),svc=()=>sv('cfg',cfg);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+/* ku | ar | en */
+const E={},DICT=`حیسابکرنا کەرەستێن ئاڤاکرنێ|حساب مواد البناء|Building materials calculator
+کا چ بەش دڤێت حیساب بکەی؟|أي قسم تريد حسابه؟|Which section do you want to calculate?
+ڕاپۆرت و بها|التقرير والأسعار|Report and prices
+زڤڕین|رجوع|Back
+＋ زێدەکرن بۆ ڕاپۆرتێ|＋ إضافة إلى التقرير|＋ Add to report
+زێدەبوو بۆ ڕاپۆرتێ ✓|تمت الإضافة ✓|Added to report ✓
+ئەنجام ب خەمڵاندنە. ل دویڤ کارێ خۆ ب ئەندازیارێ دلنیا ببە.|النتائج تقديرية. تأكد مع المهندس حسب العمل.|Results are estimates. Confirm with your engineer.
+کۆلان و تێکەلە (سبيس)|الحفر والسبيس|Excavation and sub-base
+جور|النوع|Type
+کۆلان (حفريات)|حفريات|Excavation
+تێکەلە (سبيس)|سبيس|Sub-base
+درێژی (م)|الطول (م)|Length (m)
+فرەهی (م)|العرض (م)|Width (m)
+قوڵاهی یان ستووری (م)|العمق أو السماكة (م)|Depth or thickness (m)
+ژمارا جاران|عدد المرات|Repeat count
+خڵێ دەرکەتی ب زێدەبوونا ٢٥٪|التراب المستخرج (+٢٥٪ انتفاش)|Excavated soil (+25% swell)
+تێکەلە (سبيس) ل دویڤ قەبارێ تەپکری|سبيس حسب الحجم المدموك|Sub-base (compacted volume)
+تێکەلە پێدڤی ب خوڕی (+٢٥٪)|السبيس المطلوب فضفاض (+٢٥٪)|Loose sub-base needed (+25%)
+کونکرێت و ئاسن|الخرسانة والحديد|Concrete and steel
+ئێلێمێنت|العنصر|Element
+بناغە|أساس|Foundation
+ستوون|عمود|Column
+جسر (بیم)|جسر (بيم)|Beam
+سەقف|سقف|Slab
+قادرمە (پلێکان)|درج|Stairs
+درێژی (م) - بۆ ستوونی: بلنداهی|الطول (م) - للعمود: الارتفاع|Length (m) - for columns: height
+ستووری / بلنداهی (م)|السماكة / الارتفاع (م)|Thickness / height (m)
+ژمارا ئێلێمێنتان|عدد العناصر|Number of elements
+جورێ کونکرێتی و ڕێژا تێکەلکرنێ|نوع الخرسانة ونسبة الخلط|Concrete type and mix ratio
+تیرەیا شیشێن سەرەکی (ملم)|قطر الحديد الرئيسي (ملم)|Main bar diameter (mm)
+ژمارا شیشان د ئێک ئێلێمێنتی دا|عدد القضبان في العنصر الواحد|Bars per element
+درێژیا هەر شیشەکی (م)|طول القضيب (م)|Length of each bar (m)
+تیرەیا ئەتاری / Stirrups (ملم)|قطر الكانات (ملم)|Stirrup diameter (mm)
+دووریا ناڤبەرا ئەتاریان (سم) - 0 = نینە|المسافة بين الكانات (سم) - 0 = بدون|Stirrup spacing (cm) - 0 = none
+ - کونکرێت| - خرسانة| - concrete
+چیمەنتۆ (کیسێ ٥٠ کگ)|إسمنت (كيس ٥٠ كغ)|Cement (50 kg bag)
+ڕەمل|رمل|Sand
+چەو (گراڤل)|حصى (زلط)|Gravel
+ئاسن Ø|حديد Ø|Steel Ø
+ئەتاری Ø|كانات Ø|Stirrups Ø
+ ملم| ملم| mm
+ژمارا ئەتاریان|عدد الكانات|Number of stirrups
+کۆمێ ئاسنی|مجموع الحديد|Total steel
+بلۆک و دیوار|البلوك والجدران|Blocks and walls
+جورێ بلۆکی|نوع البلوك|Block type
+بلۆکێ سپی (ثەرمۆستۆن)|بلوك أبيض (ثرمستون)|White block (thermostone)
+بلۆکێ کونکریتی|بلوك خرساني|Concrete block
+تابوق|طابوق|Brick
+حەجەر|حجر|Stone
+ستووریا بلۆکی|سماكة البلوك|Block thickness
+ستووری |سماكة |Thickness 
+ سم| سم| cm
+بلندیا بلۆکی (سم)|ارتفاع البلوكة (سم)|Block height (cm)
+درێژیا بلۆکی (سم)|طول البلوكة (سم)|Block length (cm)
+ستووریا مۆنێ د ناڤبەرا بلۆکان دا (سم)|سماكة المونة بين البلوك (سم)|Mortar joint thickness (cm)
+ڕێژا مۆنێ (چیمەنتۆ:ڕەمل)|نسبة المونة (إسمنت:رمل)|Mortar ratio (cement:sand)
+دیواری دەرڤە|جدار خارجي|external wall
+کەشێ سەخت|مناخ قاسٍ|severe climate
+ناڤخۆیی|داخلي|internal
+ڕەملێ ڕەق|رمل خشن|coarse sand
+ڕەملێ نەرم|رمل ناعم|fine sand
+ژمارا دیواران ب هەمان قیاس|عدد الجدران بنفس القياس|Number of identical walls
+درێژیا دیواری (م)|طول الجدار (م)|Wall length (m)
+بلنداهیا دیواری (م)|ارتفاع الجدار (م)|Wall height (m)
+ژمارا دەرگەهان|عدد الأبواب|Number of doors
+فرەهیا دەرگەهی (م)|عرض الباب (م)|Door width (m)
+بلنداهیا دەرگەهی (م)|ارتفاع الباب (م)|Door height (m)
+ژمارا پەنجەران|عدد الشبابيك|Number of windows
+فرەهیا پەنجەرێ (م)|عرض الشباك (م)|Window width (m)
+بلنداهیا پەنجەرێ (م)|ارتفاع الشباك (م)|Window height (m)
+کۆمێ درێژیا لینتلان (م)|مجموع أطوال اللنتل (م)|Total lintel length (m)
+ستووریا لینتلی (سم)|ارتفاع اللنتل (سم)|Lintel height (cm)
+ژمارا ستیفنەران|عدد الستيفنر|Number of stiffeners
+فرەهیا ستیفنەری (سم)|عرض الستيفنر (سم)|Stiffener width (cm)
+١. ڕووبەرێ دیواری یێ پاقژ|١. مساحة الجدار الصافية|1. Net wall area
+٢. قەبارێ دیواری = ڕووبەر × ستووری|٢. حجم الجدار = المساحة × السماكة|2. Wall volume = area x thickness
+٣. قەبارێ بلۆکێ ب مۆنێ ڤە|٣. حجم البلوكة مع المونة|3. Block volume with mortar
+٤. ژمارا بلۆکان (بێی هەدەر)|٤. عدد البلوك (بدون هدر)|4. Number of blocks (no waste)
+٥. قەبارێ مۆنێ = دیوار − بلۆک|٥. حجم المونة = الجدار − البلوك|5. Mortar volume = wall − blocks
+٦. چیمەنتۆ (C)|٦. الإسمنت (C)|6. Cement (C)
+ هەدەر| هدر| waste
+چیمەنتۆ بۆ مۆنێ (کیسێ ٥٠ کگ)|إسمنت للمونة (كيس ٥٠ كغ)|Cement for mortar (50 kg bag)
+ڕەمل بۆ مۆنێ|رمل للمونة|Sand for mortar
+کاشی، سیرامیک، مەرمەر|كاشي، سيراميك، رخام|Tiles, ceramic, marble
+سیرامیک|سيراميك|Ceramic
+کاشی|كاشي|Tile
+مەرمەر|رخام|Marble
+گرانیت|غرانيت|Granite
+فرەهی یان بلنداهی (م)|العرض أو الارتفاع (م)|Width or height (m)
+ڕووبەرێ دەرگەهـ و پەنجەران (م²)|مساحة الأبواب والشبابيك (م²)|Door and window area (m²)
+درێژیا پارچێ (سم)|طول القطعة (سم)|Piece length (cm)
+فرەهیا پارچێ (سم)|عرض القطعة (سم)|Piece width (cm)
+ژمارا پارچان د کارتۆنێ دا - 0 = نینە|عدد القطع في الكرتون - 0 = بدون|Pieces per box - 0 = none
+ڕێژا بڕین و هەدەری (٪)|نسبة القص والهدر (٪)|Cutting waste (%)
+درێژیا ئیزارێ (م) - 0 = نینە|طول الوزرة (م) - 0 = بدون|Skirting length (m) - 0 = none
+بلنداهیا ئیزارێ (سم)|ارتفاع الوزرة (سم)|Skirting height (cm)
+ڕووبەرێ گشتی|المساحة الكلية|Total area
+کارتۆنێن |كراتين |Boxes of 
+سیکۆتین / لاصق (کیسێ ٢٥ کگ)|لاصق (كيس ٢٥ كغ)|Adhesive (25 kg bag)
+شەربەت (Grout)|مادة الترويب (Grout)|Grout
+لەبخ، گێچ و بۆیە|اللبخ والجص والصبغ|Plaster, gypsum and paint
+جورێ دانانێ|نوع العمل|Work type
+لەبخ (چیمەنتۆ و ڕەمل)|لبخ (إسمنت ورمل)|Cement plaster
+گێچ|جص|Gypsum plaster
+ڕووبەرێ دیوار و سەقفان بێی دەرگەهـ و پەنجەرە (م²)|مساحة الجدران والسقوف بدون الأبواب والشبابيك (م²)|Wall and ceiling area without openings (m²)
+ستووریا لەبخێ یان گێچی (سم)|سماكة اللبخ أو الجص (سم)|Plaster thickness (cm)
+ژمارا دەستێن مەعجوونی - 0 = نینە|عدد أيدي المعجون - 0 = بدون|Putty coats - 0 = none
+ژمارا دەستێن بۆیێ - 0 = نینە|عدد أيدي الصبغ - 0 = بدون|Paint coats - 0 = none
+چیمەنتۆ بۆ لەبخێ (کیسێ ٥٠ کگ)|إسمنت للبخ (كيس ٥٠ كغ)|Cement for plaster (50 kg bag)
+ڕەمل بۆ لەبخێ|رمل للبخ|Sand for plaster
+گێچ (کیسێ ٢٥ کگ)|جص (كيس ٢٥ كغ)|Gypsum (25 kg bag)
+مەعجوون|معجون|Putty
+بۆیە (لیتر)|صبغ (لتر)|Paint (liters)
+بۆیە (سەتڵێ ١٨ لیتر)|صبغ (دلو ١٨ لتر)|Paint (18 L bucket)
+جبسن بۆرد و سەقفێن ثانەوی|جبسن بورد والأسقف الثانوية|Gypsum board and false ceilings
+ڕووبەرێ سەقفی (م²)|مساحة السقف (م²)|Ceiling area (m²)
+پێچانا سەقفی / Perimeter (م)|محيط السقف (م)|Ceiling perimeter (m)
+ڕووبەرێ دیکۆر / بیت نور یێ زێدە (م²)|مساحة الديكور / بيت النور الإضافية (م²)|Extra decor / light well area (m²)
+تەختێن جبسن بۆردی|ألواح جبسن بورد|Gypsum boards
+ئاسنێ C-channel (٣.٦ م)|حديد C-channel (٣.٦ م)|C-channel (3.6 m)
+ئاسنێ U-channel (٣.٦ م)|حديد U-channel (٣.٦ م)|U-channel (3.6 m)
+برغی|براغي|Screws
+تێپ (ڕۆلا ٩٠ م)|شريط (رول ٩٠ م)|Tape (90 m roll)
+مەعجوونا جبسنی|معجون جبسن|Joint compound
+کارەبا، ئاڤ و سۆلین (بڕگێن زێدە)|كهرباء وماء وصحية (بنود إضافية)|Electrical, water and plumbing (extra items)
+ناڤێ کەرەستی|اسم المادة|Item name
+ڕێژە|الكمية|Quantity
+یەکە|الوحدة|Unit
+بڕگە|بند|Item
+م²|م²|m²
+م³|م³|m³
+کگ|كغ|kg
+کیس|كيس|bags
+دانە|قطعة|pcs
+تەن|طن|tons
+پارچە|قطعة|pcs
+کارتۆن|كرتون|boxes
+تەخت|لوح|boards
+ڕۆل|رول|rolls
+لیتر|لتر|L
+سەتڵ|دلو|buckets
+م|م|m
+ڕاپۆرتا کەرەستان|تقرير المواد|Materials report
+ناڤێ پرۆژەی / خانی|اسم المشروع / البيت|Project / house name
+دراڤ|العملة|Currency
+کەرەستە|المادة|Material
+بها|السعر|Price
+کۆم|المجموع|Total
+ڕاپۆرت ڤالایە. ژ شاشا سەرەکی بەشەکی هەلبژێرە و حیسابێ زێدە بکە.|التقرير فارغ. اختر قسماً من الشاشة الرئيسية وأضف حساباً.|The report is empty. Pick a section on the home screen and add a calculation.
+کۆمێ گشتی|المجموع الكلي|Grand total
+ناردن ب واتسئەپ|إرسال عبر واتساب|Share on WhatsApp
+کۆپیکرنا ڕاپۆرتێ|نسخ التقرير|Copy report
+کۆپی بوو ✓|تم النسخ ✓|Copied ✓
+کۆپیکرن نەهات|تعذر النسخ|Copy failed
+خەزنکرنا پرۆژەی|حفظ المشروع|Save project
+ناڤێ پرۆژەی بنڤیسە|اكتب اسم المشروع|Enter a project name
+پرۆژە هاتە خەزنکرن ✓|تم حفظ المشروع ✓|Project saved ✓
+پرۆژەیەکا نوی|مشروع جديد|New project
+ژێبرنا پرۆژەی|حذف المشروع|Delete project
+بۆ PDF: ژ مینیوا ئارتیفەکتێ Export ← PDF هەلبژێرە.|لـ PDF: من قائمة الأرتيفاكت اختر Export ← PDF.|For PDF: use Export > PDF from the artifact menu.
+پرۆژێن خەزنکری|المشاريع المحفوظة|Saved projects
+بکەڤە|فتح|Open
+ژێبرە|حذف|Delete
+ڕێکخستن|الإعدادات|Settings
+پرۆفایل|الملف الشخصي|Profile
+ناڤێ ئەندازیاری|اسم المهندس|Engineer name
+ژمارا مۆبایلێ|رقم الهاتف|Phone number
+زمان|اللغة|Language
+ڕووکار|المظهر|Appearance
+خۆکار|تلقائي|Auto
+ڕووناک|فاتح|Light
+تاریک|داكن|Dark
+ڕێکخستنێن حیسابکرنێ|إعدادات الحساب|Calculation defaults
+ڕێژا هەدەرا بلۆکی (٪)|نسبة هدر البلوك (٪)|Block waste (%)
+ڕێژا هەدەرا جبسن بۆردی (٪)|نسبة هدر الجبسن بورد (٪)|Gypsum board waste (%)
+داتا و تایبەتمەندی|البيانات والخصوصية|Data and privacy
+ژێبرنا هەمی پرۆژێن خەزنکری|حذف كل المشاريع المحفوظة|Delete all saved projects
+ژێبرنا هەمی داتایان|حذف كل البيانات|Delete all data
+دووبارە بگرە بۆ پشتڕاستکرنێ|اضغط مرة أخرى للتأكيد|Tap again to confirm
+هاتە ژێبرن ✓|تم الحذف ✓|Deleted ✓
+دەربارەی|حول التطبيق|About
+وەشان ١.٠ - داتا ل سەر موبایلا تە دمینیت.|الإصدار ١.٠ - البيانات تبقى على هاتفك.|Version 1.0 - data stays on your device.
+ژمارا مۆبایلێ|رقم الهاتف|Phone number
+ڕێژا|نسبة|Ratio`;
+DICT.split('\n').forEach(l=>{const p=l.split('|');E[p[0]]=[p[1],p[2]]});
+const PK=Object.keys(E).filter(k=>k.length>2).sort((a,b)=>b.length-a.length);
+const dg=s=>lang=='en'?s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/٪/g,'%'):s;
+function t(s){s=String(s);if(lang=='ku')return s;const i=lang=='ar'?0:1,e=E[s];if(e)return dg(e[i]);let r=s;for(const k of PK)if(r.includes(k))r=r.split(k).join(E[k][i]);return dg(r)}
+const ce=x=>Math.ceil(x-1e-9),fm=x=>(Math.round(x*100)/100).toLocaleString('en');
+const N=(id,l,d)=>({id,l,d}),T=(id,l,d)=>({id,l,d,tx:1}),S=(id,l,o)=>({id,l,o});
+const CALC={
+earth:{ic:'⛏️',t:'کۆلان و تێکەلە (سبيس)',f:[S('m','جور',['کۆلان (حفريات)','تێکەلە (سبيس)']),N('L','درێژی (م)',10),N('W','فرەهی (م)',8),N('D','قوڵاهی یان ستووری (م)',1.5),N('n','ژمارا جاران',1)],
+ r:v=>{const q=v.L*v.W*v.D*v.n;return v.m[0]=='ک'?[['کۆلان (حفريات)',q,'م³'],['خڵێ دەرکەتی ب زێدەبوونا ٢٥٪',q*1.25,'م³']]:[['تێکەلە (سبيس) ل دویڤ قەبارێ تەپکری',q,'م³'],['تێکەلە پێدڤی ب خوڕی (+٢٥٪)',q*1.25,'م³']]}},
+conc:{ic:'🏛️',t:'کونکرێت و ئاسن',f:[S('e','ئێلێمێنت',['بناغە','ستوون','جسر (بیم)','سەقف','قادرمە (پلێکان)']),N('L','درێژی (م) - بۆ ستوونی: بلنداهی',4),N('W','فرەهی (م)',.25),N('H','ستووری / بلنداهی (م)',.5),N('n','ژمارا ئێلێمێنتان',1),
+ S('mix','جورێ کونکرێتی و ڕێژا تێکەلکرنێ',[['1:5:10','M5  1:5:10'],['1:4:8','M7.5  1:4:8'],['1:3:6','M10  1:3:6'],['1:2:4','M15  1:2:4'],['1:1.5:3','M20  1:1.5:3'],['1:1:2','M25  1:1:2']]),
+ S('d','تیرەیا شیشێن سەرەکی (ملم)',[8,10,12,14,16,18,20,25]),N('nb','ژمارا شیشان د ئێک ئێلێمێنتی دا',6),N('bl','درێژیا هەر شیشەکی (م)',4.3),S('ds','تیرەیا ئەتاری / Stirrups (ملم)',[6,8,10]),N('sp','دووریا ناڤبەرا ئەتاریان (سم) - 0 = نینە',20)],
+ r:v=>{const[c,s,g]=v.mix.split(':').map(Number),sm=c+s+g,q=v.L*v.W*v.H*v.n,dr=q/.67,o=[[v.e+' - کونکرێت',q,'م³'],['چیمەنتۆ (کیسێ ٥٠ کگ)',ce(dr*c/sm*1400/50),'کیس'],['ڕەمل',dr*s/sm,'م³'],['چەو (گراڤل)',dr*g/sm,'م³']];
+  const k1=v.d*v.d/162*v.nb*v.bl*v.n;let tk=k1;o.push(['ئاسن Ø'+v.d+' ملم',k1,'کگ']);
+  if(v.sp>0){const cn=ce(v.L*100/v.sp)+1,ln=2*(Math.max(v.W-.06,0)+Math.max(v.H-.06,0))+.2,k2=v.ds*v.ds/162*cn*ln*v.n;tk+=k2;o.push(['ئەتاری Ø'+v.ds+' ملم',k2,'کگ']);o.push(['ژمارا ئەتاریان',cn*v.n,'دانە','i'])}
+  o.push(['کۆمێ ئاسنی',tk/1000,'تەن','i']);return o}},
+blk:{ic:'🧱',t:'بلۆک و دیوار',f:[S('bt','جورێ بلۆکی',['بلۆکێ سپی (ثەرمۆستۆن)','بلۆکێ کونکریتی','تابوق','حەجەر']),S('sz','ستووریا بلۆکی',[['10','ستووری ١٠ سم'],['12','ستووری ١٢ سم (تابوق)'],['15','ستووری ١٥ سم'],['20','ستووری ٢٠ سم'],['25','ستووری ٢٥ سم']]),N('bh','بلندیا بلۆکی (سم)',20),N('bw','درێژیا بلۆکی (سم)',40),N('j','ستووریا مۆنێ د ناڤبەرا بلۆکان دا (سم)',1),
+ S('mr','ڕێژا مۆنێ (چیمەنتۆ:ڕەمل)',[['1:3','1:3 دیواری دەرڤە (کەشێ سەخت)'],['1:4','1:4 دیواری دەرڤە'],['1:5','1:5 ناڤخۆیی (ڕەملێ ڕەق)'],['1:6','1:6 ناڤخۆیی (ڕەملێ نەرم)']]),
+ N('L','درێژیا دیواری (م)',10),N('H','بلنداهیا دیواری (م)',3),N('n','ژمارا دیواران ب هەمان قیاس',1),
+ N('dn','ژمارا دەرگەهان',1),N('dw','فرەهیا دەرگەهی (م)',1),N('dh','بلنداهیا دەرگەهی (م)',2.1),N('wn','ژمارا پەنجەران',2),N('ww','فرەهیا پەنجەرێ (م)',1.2),N('wh','بلنداهیا پەنجەرێ (م)',1.2),N('ll','کۆمێ درێژیا لینتلان (م)',3),N('lh','ستووریا لینتلی (سم)',20),N('sn','ژمارا ستیفنەران',2),N('sw','فرەهیا ستیفنەری (سم)',20)],
+ r:v=>{const a=v.bw,b=v.bh,th=Number(v.sz),gr=v.L*v.H*v.n,op=(v.dn*v.dw*v.dh+v.wn*v.ww*v.wh)*v.n,de=(v.ll*v.lh/100+v.sn*v.H*v.sw/100)*v.n,ne=Math.max(gr-op-de,0),j=v.j,vol=ne*th/100,bv=(a+j)*(b+j)*(th+j)/1e6,nb=vol/bv,mv=Math.max(vol-nb*a*b*th/1e6,0),k=Number(v.mr.split(':')[1]),C=mv/(.75*(1+k));
+  return[['١. ڕووبەرێ دیواری یێ پاقژ',ne,'م²','i'],['٢. قەبارێ دیواری = ڕووبەر × ستووری',vol,'م³','i'],['٣. قەبارێ بلۆکێ ب مۆنێ ڤە',bv,'م³','i'],['٤. ژمارا بلۆکان (بێی هەدەر)',nb,'دانە','i'],['٥. قەبارێ مۆنێ = دیوار − بلۆک',mv,'م³','i'],['٦. چیمەنتۆ (C)',C,'م³','i'],
+  [v.bt+' '+a+'×'+b+'×'+th+' (+'+cfg.bw+'% هەدەر)',ce(nb*(1+cfg.bw/100)),'دانە'],['چیمەنتۆ بۆ مۆنێ (کیسێ ٥٠ کگ)',ce(C*1400/50),'کیس'],['ڕەمل بۆ مۆنێ',k*C,'م³']]}},
+tile:{ic:'🔲',t:'کاشی، سیرامیک، مەرمەر',f:[S('mt','جور',['سیرامیک','کاشی','مەرمەر','گرانیت']),N('L','درێژی (م)',5),N('W','فرەهی یان بلنداهی (م)',4),N('op','ڕووبەرێ دەرگەهـ و پەنجەران (م²)',0),N('ta','درێژیا پارچێ (سم)',60),N('tb','فرەهیا پارچێ (سم)',60),N('pb','ژمارا پارچان د کارتۆنێ دا - 0 = نینە',4),N('ws','ڕێژا بڕین و هەدەری (٪)',10),N('sl','درێژیا ئیزارێ (م) - 0 = نینە',0),N('sh','بلنداهیا ئیزارێ (سم)',10)],
+ r:v=>{const ar=Math.max(v.L*v.W-v.op,0),tt=ar+v.sl*v.sh/100,pc=tt/(v.ta*v.tb/1e4)*(1+v.ws/100),o=[['ڕووبەرێ گشتی',tt,'م²','i'],[v.mt+' '+v.ta+'×'+v.tb,ce(pc),'پارچە']];
+  if(v.pb>0)o.push(['کارتۆنێن '+v.mt,ce(pc/v.pb),'کارتۆن']);o.push(['سیکۆتین / لاصق (کیسێ ٢٥ کگ)',ce(tt*5/25),'کیس'],['شەربەت (Grout)',tt*.5,'کگ']);return o}},
+pl:{ic:'🎨',t:'لەبخ، گێچ و بۆیە',f:[S('pt','جورێ دانانێ',['لەبخ (چیمەنتۆ و ڕەمل)','گێچ']),N('A','ڕووبەرێ دیوار و سەقفان بێی دەرگەهـ و پەنجەرە (م²)',100),N('t','ستووریا لەبخێ یان گێچی (سم)',2),N('pc','ژمارا دەستێن مەعجوونی - 0 = نینە',2),N('bc','ژمارا دەستێن بۆیێ - 0 = نینە',2)],
+ r:v=>{const o=[];if(v.pt[0]=='ل'){const dr=v.A*v.t/100*1.33;o.push(['چیمەنتۆ بۆ لەبخێ (کیسێ ٥٠ کگ)',ce(dr/5*1400/50),'کیس'],['ڕەمل بۆ لەبخێ',dr*.8,'م³'])}else o.push(['گێچ (کیسێ ٢٥ کگ)',ce(v.A*v.t*11/25),'کیس']);
+  if(v.pc>0)o.push(['مەعجوون',v.A*.6*v.pc,'کگ']);if(v.bc>0){const l=v.A*v.bc/10;o.push(['بۆیە (لیتر)',l,'لیتر','i'],['بۆیە (سەتڵێ ١٨ لیتر)',ce(l/18),'سەتڵ'])}return o}},
+gyp:{ic:'⬜',t:'جبسن بۆرد و سەقفێن ثانەوی',f:[N('A','ڕووبەرێ سەقفی (م²)',20),N('P','پێچانا سەقفی / Perimeter (م)',18),N('dc','ڕووبەرێ دیکۆر / بیت نور یێ زێدە (م²)',0)],
+ r:v=>{const a=v.A+v.dc,bd=a/2.88*(1+cfg.gw/100);return[['تەختێن جبسن بۆردی 1.2×2.4 (+'+cfg.gw+'%)',ce(bd),'تەخت'],['ئاسنێ C-channel (٣.٦ م)',ce(a*2.2/3.6),'دانە'],['ئاسنێ U-channel (٣.٦ م)',ce(v.P/3.6),'دانە'],['برغی',ce(bd*40),'دانە'],['تێپ (ڕۆلا ٩٠ م)',ce(a*1.3/90),'ڕۆل'],['مەعجوونا جبسنی',a*.5,'کگ']]}},
+cus:{ic:'⚡',t:'کارەبا، ئاڤ و سۆلین (بڕگێن زێدە)',f:[T('nm','ناڤێ کەرەستی','کەیبل 2.5 mm'),N('q','ڕێژە',100),T('u','یەکە','م')],r:v=>[[v.nm||'بڕگە',v.q,v.u]]}};
+const fh=f=>`<label>${t(f.l)}`+(f.o?`<select id="f_${f.id}">${f.o.map(x=>{const a=Array.isArray(x);return `<option value="${a?x[0]:x}">${t(a?x[1]:x)}</option>`}).join('')}</select>`:`<input id="f_${f.id}" ${f.tx?'':'type="number" inputmode="decimal" step="any" min="0"'} value="${esc(f.d)}">`)+'</label>';
+function home(){view='home';$('#pn').textContent=pname;app.innerHTML=`<h2>${t('کا چ بەش دڤێت حیساب بکەی؟')}</h2><div class="grid">`+Object.keys(CALC).map(x=>`<button class="tile" onclick="calc('${x}')"><span>${CALC[x].ic}</span>${t(CALC[x].t)}</button>`).join('')+`<button class="tile w" onclick="report()"><span>📋</span>${t('ڕاپۆرت و بها')} (${rep.length})</button></div>`}
+function calc(k){view='calc';arg=k;const c=CALC[k];let o;app.innerHTML=`<button class="bk" onclick="home()">← ${t('زڤڕین')}</button><h2>${c.ic} ${t(c.t)}</h2><div class="card" id="fm">${c.f.map(fh).join('')}</div><div class="card" id="out"></div><button class="pri" id="ad">${t('＋ زێدەکرن بۆ ڕاپۆرتێ')}</button>`;
+ const go=()=>{const v={};c.f.forEach(f=>{const e=$('#f_'+f.id);v[f.id]=(f.o||f.tx)?e.value:parseFloat(e.value)||0});o=c.r(v);$('#out').innerHTML='<table>'+o.map(r=>`<tr class="${r[3]?'info':''}"><td>${esc(t(r[0]))}</td><td class="q">${fm(r[1])} ${t(r[2])}</td></tr>`).join('')+`</table><p style="font-size:12px;color:var(--mu);margin:8px 0 0">${t('ئەنجام ب خەمڵاندنە. ل دویڤ کارێ خۆ ب ئەندازیارێ دلنیا ببە.')}</p>`};
+ $('#fm').oninput=go;go();$('#ad').onclick=()=>{o.filter(r=>!r[3]&&r[1]>0).forEach(r=>rep.push({n:r[0],q:r[1],u:r[2]}));sv('rep',rep);toast(t('زێدەبوو بۆ ڕاپۆرتێ ✓'))}}
+const toast=m=>{const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1600)};
+const tot=()=>rep.reduce((s,r)=>s+r.q*(pr[r.n]||0),0);
+const txt=()=>'Eng.Niwar\n'+[cfg.name,cfg.phone,pname].filter(Boolean).join(' | ')+'\n\n'+rep.map(r=>`• ${t(r.n)}: ${fm(r.q)} ${t(r.u)}`+(pr[r.n]?` × ${fm(pr[r.n])} = ${fm(r.q*pr[r.n])} ${cur}`:'')).join('\n')+'\n\n'+t('کۆمێ گشتی')+': '+fm(tot())+' '+cur;
+function report(){view='report';const ps=gt('projs',{}),ks=Object.keys(ps);
+ app.innerHTML=`<button class="bk nop" onclick="home()">← ${t('زڤڕین')}</button><h2>${t('ڕاپۆرتا کەرەستان')}</h2><div class="ph"><h2 style="font-family:Georgia;direction:ltr">Eng.Niwar</h2><p>${esc([cfg.name,cfg.phone].filter(Boolean).join(' | '))} ${new Date().toLocaleDateString('en-GB')}</p></div>
+ <div class="card"><label>${t('ناڤێ پرۆژەی / خانی')}<input id="pj" value="${esc(pname)}"></label><label class="nop">${t('دراڤ')}<select id="cu"><option ${cur=='IQD'?'selected':''}>IQD</option><option ${cur=='USD'?'selected':''}>USD</option></select></label></div>
+ <div class="card">${rep.length?`<table><tr><th>${t('کەرەستە')}</th><th>${t('ڕێژە')}</th><th>${t('بها')} (${cur})</th><th>${t('کۆم')}</th><th class="nop"></th></tr>`+rep.map((r,i)=>`<tr><td>${esc(t(r.n))}</td><td class="q">${fm(r.q)} ${t(r.u)}</td><td><input type="number" inputmode="decimal" min="0" value="${pr[r.n]||''}" data-n="${i}"></td><td class="q" id="t${i}">${fm(r.q*(pr[r.n]||0))}</td><td class="nop"><button class="x" onclick="del(${i})">✕</button></td></tr>`).join('')+'</table>':`<p style="color:var(--mu)">${t('ڕاپۆرت ڤالایە. ژ شاشا سەرەکی بەشەکی هەلبژێرە و حیسابێ زێدە بکە.')}</p>`}</div>
+ <div class="tot" id="gt">${t('کۆمێ گشتی')}: ${fm(tot())} ${cur}</div>
+ <div class="nop"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt())}">${t('ناردن ب واتسئەپ')}</a><button class="sec" onclick="cp()">${t('کۆپیکرنا ڕاپۆرتێ')}</button><button class="sec" onclick="svp()">${t('خەزنکرنا پرۆژەی')}</button><button class="sec" onclick="nw()">${t('پرۆژەیەکا نوی')}</button><button class="sec dng" onclick="dp()">${t('ژێبرنا پرۆژەی')}</button>
+ <p style="font-size:13px;color:var(--mu)">${t('بۆ PDF: ژ مینیوا ئارتیفەکتێ Export ← PDF هەلبژێرە.')}</p>
+ ${ks.length?`<h2>${t('پرۆژێن خەزنکری')}</h2>`+ks.map(k=>`<div class="card two"><b>${esc(k)}</b><div class="two"><button class="sec" data-l="${esc(k)}">${t('بکەڤە')}</button><button class="sec" data-d="${esc(k)}">${t('ژێبرە')}</button></div></div>`).join(''):''}</div>`;
+ const pj=$('#pj');pj.oninput=()=>{pname=pj.value;sv('pname',pname);$('#pn').textContent=pname};
+ $('#cu').onchange=e=>{cur=e.target.value;sv('cur',cur);report()};
+ app.querySelectorAll('input[data-n]').forEach(e=>e.oninput=()=>{const r=rep[e.dataset.n];pr[r.n]=parseFloat(e.value)||0;sv('pr',pr);$('#t'+e.dataset.n).textContent=fm(r.q*pr[r.n]);$('#gt').textContent=t('کۆمێ گشتی')+': '+fm(tot())+' '+cur});
+ app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const p=ps[b.dataset.l];rep=p.rep;pr=Object.assign(pr,p.pr);cur=p.cur;pname=b.dataset.l;sv('rep',rep);sv('pr',pr);sv('pname',pname);sv('cur',cur);report();$('#pn').textContent=pname});
+ app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{delete ps[b.dataset.d];sv('projs',ps);report()})}
+function del(i){rep.splice(i,1);sv('rep',rep);report()}
+function cp(){try{navigator.clipboard.writeText(txt()).then(()=>toast(t('کۆپی بوو ✓')),()=>toast(t('کۆپیکرن نەهات')))}catch(e){toast(t('کۆپیکرن نەهات'))}}
+function svp(){if(!pname.trim()){toast(t('ناڤێ پرۆژەی بنڤیسە'));return}const ps=gt('projs',{});ps[pname]={rep,pr,cur};sv('projs',ps);toast(t('پرۆژە هاتە خەزنکرن ✓'));report()}
+function nw(){rep=[];pname='';sv('rep',rep);sv('pname','');report();$('#pn').textContent=''}
+function dp(){const ps=gt('projs',{});delete ps[pname];sv('projs',ps);nw();toast(t('هاتە ژێبرن ✓'))}
+const segH=(a,cur2,fn)=>'<div class="seg">'+a.map(x=>`<button class="${x[0]==cur2?'on':''}" onclick="${fn}('${x[0]}')">${x[1]}</button>`).join('')+'</div>';
+function settings(){view='settings';$('#pn').textContent='';
+ const dz=(k,tx)=>`<button class="sec dng" onclick="dz('${k}')">${t(armed==k?'دووبارە بگرە بۆ پشتڕاستکرنێ':tx)}</button>`;
+ app.innerHTML=`<button class="bk" onclick="home()">← ${t('زڤڕین')}</button><h2>⚙️ ${t('ڕێکخستن')}</h2>
+ <div class="card"><b>${t('پرۆفایل')}</b><label>${t('ناڤێ ئەندازیاری')}<input id="s_n" value="${esc(cfg.name)}"></label><label>${t('ژمارا مۆبایلێ')}<input id="s_p" inputmode="tel" value="${esc(cfg.phone)}"></label></div>
+ <div class="card"><b>${t('زمان')}</b>${segH([['ku','کوردی (بادینی)'],['ar','العربية'],['en','English']],lang,'setLang')}</div>
+ <div class="card"><b>${t('ڕووکار')}</b>${segH([['auto',t('خۆکار')],['light',t('ڕووناک')],['dark',t('تاریک')]],cfg.theme,'setTheme')}</div>
+ <div class="card"><b>${t('دراڤ')}</b>${segH([['IQD','IQD'],['USD','USD']],cur,'setCur')}</div>
+ <div class="card"><b>${t('ڕێکخستنێن حیسابکرنێ')}</b><label>${t('ڕێژا هەدەرا بلۆکی (٪)')}<input id="s_b" type="number" inputmode="decimal" min="0" value="${cfg.bw}"></label><label>${t('ڕێژا هەدەرا جبسن بۆردی (٪)')}<input id="s_g" type="number" inputmode="decimal" min="0" value="${cfg.gw}"></label></div>
+ <div class="card"><b>${t('داتا و تایبەتمەندی')}</b>${dz('p','ژێبرنا هەمی پرۆژێن خەزنکری')}${dz('a','ژێبرنا هەمی داتایان')}</div>
+ <div class="card"><b>${t('دەربارەی')}</b><p style="color:var(--mu);margin:6px 0 0">Eng.Niwar<br>${t('وەشان ١.٠ - داتا ل سەر موبایلا تە دمینیت.')}</p></div>`;
+ const bind=(id,fn)=>$(id).oninput=e=>{fn(e.target.value);svc()};
+ bind('#s_n',v=>cfg.name=v);bind('#s_p',v=>cfg.phone=v);bind('#s_b',v=>cfg.bw=Math.max(parseFloat(v)||0,0));bind('#s_g',v=>cfg.gw=Math.max(parseFloat(v)||0,0))}
+function setLang(l){lang=l;sv('lang',l);applyLang();settings()}
+function setTheme(m){cfg.theme=m;svc();applyTheme();settings()}
+function setCur(c){cur=c;sv('cur',c);settings()}
+function dz(k){if(armed!=k){armed=k;settings();return}armed='';if(k=='p')sv('projs',{});else{rep=[];pr={};pname='';['rep','pr','pname','projs'].forEach(x=>sv(x,x=='pr'||x=='projs'?{}:x=='rep'?[]:''))}toast(t('هاتە ژێبرن ✓'));settings()}
+function applyTheme(){const d=document.documentElement;if(cfg.theme=='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',cfg.theme)}
+function applyLang(){const d=document.documentElement;d.dir=lang=='en'?'ltr':'rtl';d.lang=lang=='en'?'en':lang=='ar'?'ar':'ckb';$('#sp p').textContent=t('حیسابکرنا کەرەستێن ئاڤاکرنێ');$('#gr').title=t('ڕێکخستن')}
+const sp=$('#sp'),hide=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),500)};sp.onclick=hide;setTimeout(hide,1800);
+applyTheme();applyLang();home();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script></body></html>
